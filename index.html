@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CraftConnect AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🎨 CraftConnect AI
+    </div>
+
+    <nav>
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#how">
+            How It Works
+        </a>
+
+        <a href="#create">
+            Create Listing
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- HERO -->
+
+<section id="home" class="hero">
+
+    <div class="hero-text">
+
+        <div class="badge">
+            AI FOR TRADITIONAL ARTISANS
+        </div>
+
+
+        <h1>
+
+            Your Craft.
+            <br>
+
+            Your Story.
+            <br>
+
+            <span>
+                A Global Market.
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Turn your handmade products into
+            professional marketplace listings
+            without needing digital expertise.
+
+        </p>
+
+
+        <button onclick="goToCreate()">
+
+            Start Creating →
+
+        </button>
+
+    </div>
+
+
+
+    <div class="hero-card">
+
+        <div class="product-icon">
+            🧺
+        </div>
+
+        <h3>
+            Handmade Bamboo Basket
+        </h3>
+
+        <p>
+            Traditional Indian Craft
+        </p>
+
+        <strong>
+            ₹1,299
+        </strong>
+
+    </div>
+
+</section>
+
+
+
+<!-- HOW IT WORKS -->
+
+<section id="how" class="section">
+
+    <h2>
+        From Craft to Global Market
+    </h2>
+
+
+    <p class="subtitle">
+
+        No complicated technology.
+        Just show, speak and sell.
+
+    </p>
+
+
+
+    <div class="steps">
+
+
+        <div class="step">
+
+            <div class="step-icon">
+                📸
+            </div>
+
+            <h3>
+                Show
+            </h3>
+
+            <p>
+                Upload a photo of your handmade product.
+            </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-icon">
+                🎤
+            </div>
+
+            <h3>
+                Speak
+            </h3>
+
+            <p>
+                Tell us about your product in your
+                own language.
+            </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-icon">
+                🤖
+            </div>
+
+            <h3>
+                AI Creates
+            </h3>
+
+            <p>
+                AI creates your professional listing,
+                price and marketing content.
+            </p>
+
+        </div>
+
+
+
+        <div class="step">
+
+            <div class="step-icon">
+                🌍
+            </div>
+
+            <h3>
+                Go Global
+            </h3>
+
+            <p>
+                Translate your listing and reach
+                customers worldwide.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- CREATE -->
+
+<section id="create" class="section create">
+
+    <h2>
+        Create Your Product Listing
+    </h2>
+
+    <p class="subtitle">
+
+        Show us your product and tell us its story.
+
+    </p>
+
+
+
+    <div class="form-card">
+
+
+        <!-- IMAGE -->
+
+        <label>
+            📸 Product Photo
+        </label>
+
+        <input
+            type="file"
+            id="productImage"
+            accept="image/*"
+        >
+
+
+        <div id="imagePreview"
+             class="image-preview">
+
+            Your product photo will appear here.
+
+        </div>
+
+
+
+        <!-- VOICE LANGUAGE -->
+
+        <label>
+            🎤 Voice Language
+        </label>
+
+        <select id="voiceLanguage">
+
+            <option value="en-IN">
+                English
+            </option>
+
+            <option value="kn-IN">
+                ಕನ್ನಡ — Kannada
+            </option>
+
+            <option value="hi-IN">
+                हिन्दी — Hindi
+            </option>
+
+            <option value="ta-IN">
+                தமிழ் — Tamil
+            </option>
+
+            <option value="te-IN">
+                తెలుగు — Telugu
+            </option>
+
+            <option value="ml-IN">
+                മലയാളം — Malayalam
+            </option>
+
+        </select>
+
+
+
+        <!-- VOICE -->
+
+        <label>
+            🎙️ Tell us about your product
+        </label>
+
+
+        <div class="voice-controls">
+
+            <button
+                type="button"
+                id="voiceButton"
+                onclick="startVoice()">
+
+                🎙️ Start Speaking
+
+            </button>
+
+
+            <span id="voiceStatus">
+
+                Click and speak about your product
+
+            </span>
+
+        </div>
+
+
+        <textarea
+            id="description"
+            placeholder="Your spoken description will appear here..."
+        ></textarea>
+
+
+
+        <!-- COST -->
+
+        <label>
+            💰 Material Cost
+        </label>
+
+        <input
+            type="number"
+            id="materialCost"
+            placeholder="Example: 400"
+        >
+
+
+
+        <!-- TIME -->
+
+        <label>
+            ⏱️ Making Time
+        </label>
+
+        <input
+            type="number"
+            id="days"
+            placeholder="Number of days"
+        >
+
+
+
+        <!-- OUTPUT LANGUAGE -->
+
+        <label>
+            🌍 Listing Language
+        </label>
+
+        <select id="outputLanguage">
+
+            <option>
+                English
+            </option>
+
+            <option>
+                Kannada
+            </option>
+
+            <option>
+                Hindi
+            </option>
+
+            <option>
+                Tamil
+            </option>
+
+            <option>
+                Telugu
+            </option>
+
+        </select>
+
+
+
+        <button
+            class="generate-button"
+            onclick="generateListing()">
+
+            ✨ Generate AI Listing
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- RESULT -->
+
+<section id="result"
+         class="section result hidden">
+
+
+    <h2>
+        ✨ Your AI-Generated Listing
+    </h2>
+
+
+    <div class="listing-card">
+
+
+        <div class="listing-image">
+
+            🧺
+
+        </div>
+
+
+
+        <div class="listing-content">
+
+
+            <div class="ai-label">
+
+                AI GENERATED
+
+            </div>
+
+
+            <h2 id="productTitle">
+
+                Product Title
+
+            </h2>
+
+
+            <p id="productDescription">
+
+                Product description will appear here.
+
+            </p>
+
+
+
+            <div class="details">
+
+
+                <div>
+
+                    <small>
+                        MATERIALS
+                    </small>
+
+                    <strong id="materials">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        SUGGESTED PRICE
+                    </small>
+
+                    <strong id="price">
+                        -
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="tags"
+                 id="tags">
+
+                #Handmade
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- TRANSLATION -->
+
+    <div class="extra-card">
+
+        <h3>
+            🌍 Multilingual Listing
+        </h3>
+
+        <p id="translation">
+
+            AI translation will appear here.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- MARKETING -->
+
+    <div class="extra-card">
+
+        <h3>
+            📱 Marketing Post
+        </h3>
+
+        <p id="marketing">
+
+            Your social media post will appear here.
+
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+<footer>
+
+    <h3>
+        🎨 CraftConnect AI
+    </h3>
+
+    <p>
+        Empowering traditional artisans with AI.
+    </p>
+
+</footer>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
